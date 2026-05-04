@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Strategi & Teknik Closing Properti</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f2a45;
+    --navy-mid: #1a3c5e;
+    --navy-light: #2a5580;
+    --orange: #e8640a;
+    --orange-light: #ff7c1e;
+    --cream: #f9f6f1;
+    --white: #ffffff;
+    --gray-100: #f4f1ec;
+    --gray-200: #e8e4dc;
+    --gray-400: #b0a99e;
+    --gray-600: #766e63;
+    --gray-800: #3d3830;
+    --text: #1a1612;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,.14), 0 4px 12px rgba(0,0,0,.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--navy);
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(232,100,10,.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 30%, rgba(42,85,128,.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(232,100,10,.15);
+    border: 1px solid rgba(232,100,10,.35);
+    color: #f5a050;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.25rem;
+  }
+  .hero-number {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(72px, 14vw, 120px);
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+    display: block;
+    animation: fadeUp .6s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    margin: .5rem 0 .75rem;
+    animation: fadeUp .6s .1s ease both;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,.5);
+    animation: fadeUp .6s .2s ease both;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 1.5rem;
+    animation: fadeUp .6s .3s ease both;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.6);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--orange);
+    padding: .75rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; color: var(--white); }
+  .stat-num { font-size: 20px; font-weight: 700; display: block; }
+  .stat-lbl { font-size: 10px; opacity: .8; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ─── SEARCH & FILTER ─── */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(249,246,241,.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 1rem 1.5rem;
+  }
+  .search-wrap {
+    max-width: 600px;
+    margin: 0 auto 12px;
+    position: relative;
+  }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 14px 10px 42px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .search-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(232,100,10,.12); }
+  .search-input::placeholder { color: var(--gray-400); }
+
+  .filter-wrap {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cat-btn {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all .18s;
+    white-space: nowrap;
+  }
+  .cat-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .cat-btn.all-btn {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .cat-btn.all-btn.inactive {
+    background: var(--gray-100);
+    color: var(--gray-600);
+    border-color: var(--gray-200);
+  }
+
+  /* ─── GRID ─── */
+  .main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+
+  .count-info {
+    font-size: 12px;
+    color: var(--gray-600);
+    margin-bottom: 1rem;
+    text-align: right;
+  }
+  .count-info strong { color: var(--text); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--gray-200);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+    animation: fadeIn .3s ease both;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+
+  .card-head {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-num {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: rgba(255,255,255,.9);
+    min-width: 44px;
+    text-align: center;
+    line-height: 1;
+  }
+  .card-info { flex: 1; min-width: 0; }
+  .card-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .card-cat {
+    font-size: 10px;
+    color: rgba(255,255,255,.65);
+    margin-top: 2px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+  .card-arrow {
+    color: rgba(255,255,255,.5);
+    font-size: 16px;
+    transition: transform .2s;
+  }
+  .card:hover .card-arrow { transform: translateX(3px); }
+
+  .card-body { padding: 12px 16px 14px; }
+  .field-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+  .field-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 4px;
+    min-width: 64px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .field-val { font-size: 12px; color: var(--gray-600); line-height: 1.55; }
+  .card-quote {
+    font-size: 11.5px;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    line-height: 1.55;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid;
+    color: var(--gray-800);
+    background: var(--gray-100);
+    margin-top: 8px;
+  }
+
+  /* ─── EMPTY ─── */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--gray-400);
+  }
+  .empty-state svg { margin-bottom: 1rem; opacity: .4; }
+  .empty-state h3 { font-size: 16px; font-weight: 600; color: var(--gray-600); margin-bottom: .5rem; }
+  .empty-state p { font-size: 13px; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,20,30,.65);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, visibility .25s;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { opacity: 1; visibility: visible; }
+
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 64px rgba(0,0,0,.25);
+    transform: translateY(20px) scale(.97);
+    transition: transform .25s;
+  }
+  .modal-overlay.open .modal { transform: none; }
+
+  .modal-header {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .modal-num-box {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .modal-num-box span {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: rgba(255,255,255,.9);
+  }
+  .modal-title-area { flex: 1; min-width: 0; }
+  .modal-title-area h2 { font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.3; }
+  .modal-title-area .modal-cat { font-size: 12px; color: var(--gray-400); margin-top: 3px; }
+  .modal-close {
+    background: var(--gray-100);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--gray-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background .15s;
+  }
+  .modal-close:hover { background: var(--gray-200); }
+
+  .modal-divider { height: 1px; background: var(--gray-200); margin: 0 1.5rem; }
+
+  .modal-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+
+  .m-section { margin-bottom: 1.25rem; }
+  .m-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .m-label::after { content: ''; flex: 1; height: 1px; background: var(--gray-200); }
+  .m-val { font-size: 14px; color: var(--gray-800); line-height: 1.65; }
+  .m-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--gray-800);
+    padding: 14px 16px;
+    border-left: 4px solid;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background: var(--gray-100);
+  }
+
+  .modal-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--gray-200); }
+  .nav-btns { display: flex; gap: 8px; }
+  .nav-btn {
+    flex: 1;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--gray-200);
+    background: var(--gray-100);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .nav-btn:hover:not(:disabled) { border-color: var(--orange); color: var(--orange); background: rgba(232,100,10,.06); }
+  .nav-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .footer h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    color: var(--orange);
+    margin-bottom: .5rem;
+  }
+  .footer p { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.7; }
+  .footer-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(255,255,255,.75);
+    margin-top: 1rem;
+  }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2.5rem 1rem 2rem; }
+    .stats-bar { gap: 1rem; }
+    .controls { padding: .75rem 1rem; }
+    .main { padding: 1rem; }
+    .grid { grid-template-columns: 1fr; }
+    .modal { border-radius: var(--radius-lg); }
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--gray-100); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-400); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Panduan Sales Profesional</div>
+  <span class="hero-number">100</span>
+  <h1>Strategi &amp; Teknik Closing Properti</h1>
+  <div class="hero-sub">Panduan Praktis untuk Tim Sales Profesional</div>
+  <div class="hero-tags">
+    <span class="hero-pill">Rumah</span>
+    <span class="hero-pill">Townhouse</span>
+    <span class="hero-pill">Ruko</span>
+    <span class="hero-pill">Kavling</span>
+    <span class="hero-pill">Apartemen</span>
+    <span class="hero-pill">Investasi</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">100</span><span class="stat-lbl">Teknik Closing</span></div>
+  <div class="stat-item"><span class="stat-num">10</span><span class="stat-lbl">Kategori</span></div>
+  <div class="stat-item"><span class="stat-num">300+</span><span class="stat-lbl">Contoh Kalimat</span></div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="search-wrap">
+    <svg class="search-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="search-input" id="searchInput" type="text" placeholder="Cari teknik, situasi, atau contoh kalimat...">
+  </div>
+  <div class="filter-wrap" id="filterWrap"></div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="count-info" id="countInfo"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-header" id="modalHeader"></div>
+    <div class="modal-divider"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <div class="nav-btns">
+        <button class="nav-btn" id="prevBtn" onclick="navigateModal(-1)">&#8592; Sebelumnya</button>
+        <button class="nav-btn" id="nextBtn" onclick="navigateModal(1)">Berikutnya &#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <h2>Selamat Closing!</h2>
+  <p>Ingat: buyer yang membeli dari Anda bukan karena dipaksa,<br>tapi karena Anda membantu mereka menemukan alasan yang tepat<br>untuk mengambil keputusan terbaik dalam hidup mereka.</p>
+  <div class="footer-quote">"Jadilah sales yang dipercaya, bukan yang ditakuti."</div>
+</footer>
+
+<script>
+const CATS = [
+  { id:'all',    label:'Semua',                  color:'#0f2a45', bg:'#0f2a45',  text:'#fff',  labelBg:'#1a3c5e20', labelClr:'#1a3c5e', range:null },
+  { id:'urgency',label:'Urgency & Scarcity',     color:'#E65100', bg:'#E65100',  text:'#fff',  labelBg:'#E6510015', labelClr:'#E65100', range:[1,10] },
+  { id:'emotion',label:'Emotional Trigger',      color:'#2E7D32', bg:'#2E7D32',  text:'#fff',  labelBg:'#2E7D3215', labelClr:'#2E7D32', range:[11,20] },
+  { id:'objection',label:'Objection Handling',   color:'#1565C0', bg:'#1565C0',  text:'#fff',  labelBg:'#1565C015', labelClr:'#1565C0', range:[21,35] },
+  { id:'financial',label:'Financial Closing',    color:'#6A1B9A', bg:'#6A1B9A',  text:'#fff',  labelBg:'#6A1B9A15', labelClr:'#6A1B9A', range:[36,45] },
+  { id:'logic',  label:'Logic & Value Framing',  color:'#00695C', bg:'#00695C',  text:'#fff',  labelBg:'#00695C15', labelClr:'#00695C', range:[46,55] },
+  { id:'loss',   label:'Loss Aversion',          color:'#AD1457', bg:'#AD1457',  text:'#fff',  labelBg:'#AD145715', labelClr:'#AD1457', range:[56,65] },
+  { id:'compare',label:'Comparison',             color:'#E65000', bg:'#E65000',  text:'#fff',  labelBg:'#E6500015', labelClr:'#E65000', range:[66,75] },
+  { id:'followup',label:'Follow Up',             color:'#283593', bg:'#283593',  text:'#fff',  labelBg:'#28359315', labelClr:'#283593', range:[76,85] },
+  { id:'decision',label:'Decision Making',       color:'#006064', bg:'#006064',  text:'#fff',  labelBg:'#00606415', labelClr:'#006064', range:[86,95] },
+  { id:'special',label:'Special Situations',     color:'#4E342E', bg:'#4E342E',  text:'#fff',  labelBg:'#4E342E15', labelClr:'#4E342E', range:[96,100] },
+];
+
+function getCat(no) {
+  return CATS.find(c => c.range && no >= c.range[0] && no <= c.range[1]) || CATS[1];
+}
+
+const DATA = [
+  {no:1,nama:"Teknik Stok Terbatas",kapan:"Saat buyer masih ragu dan belum ada urgency untuk beli",cara:"Tunjukkan data konkret unit yang tersisa. Jangan dibuat-buat. Gunakan angka nyata dan tunjukkan progress penjualan proyek.",contoh:"Pak, sisa 3 unit lagi yang tersedia di klaster ini. Minggu lalu 2 unit sudah diambil. Kalau Bapak tunggu lagi, bisa jadi pas datang besok unitnya sudah tidak ada."},
+  {no:2,nama:"Teknik Deadline Harga",kapan:"Saat ada kenaikan harga yang memang sudah dijadwalkan",cara:"Sampaikan tanggal pasti kenaikan harga dengan bukti seperti surat resmi atau pengumuman developer. Hitung selisih nominal yang harus dibayar buyer jika menunda.",contoh:"Bu, harga naik per tanggal 1 bulan depan sebesar Rp25 juta. Kalau booking sekarang, Ibu hemat Rp25 juta. Uang segitu bisa buat biaya renovasi atau furnitur nanti."},
+  {no:3,nama:"Teknik Waiting List",kapan:"Saat buyer tahu produk sangat laris dan ada antrean",cara:"Tunjukkan bahwa ada buyer lain yang juga mengincar unit yang sama. Buat buyer merasa mereka bersaing, bukan sendirian memilih.",contoh:"Pak, unit ini sudah ada yang tanya kemarin dan besok mereka janji mau datang lagi bawa DP. Kalau Bapak mau amankan, kita bisa booking dulu hari ini sebelum mereka datang."},
+  {no:4,nama:"Teknik Promo Terbatas Waktu",kapan:"Saat ada program promo seperti DP ringan, free biaya, atau bonus tertentu",cara:"Tegaskan batas waktu promo dengan jelas. Hitung keuntungan konkret yang hilang kalau buyer lewatkan promo ini.",contoh:"Bu, promo DP 0% ini hanya sampai akhir bulan. Bulan depan sudah kembali normal DP 10%. Untuk unit ini artinya Ibu harus siapkan Rp88 juta lebih. Sayang sekali kalau promo ini kelewatan."},
+  {no:5,nama:"Teknik Kuota Terbatas",kapan:"Saat ada program subsidi, FLPP, atau alokasi KPR bank tertentu dengan kuota",cara:"Jelaskan bahwa kuota program ini terbatas dan tidak bisa diulang. Buat buyer sadar bahwa kesempatan ini langka.",contoh:"Pak, kuota FLPP untuk proyek ini tinggal 5 unit. Begitu habis, harga tidak bisa mengikuti skema ini lagi. Ini kesempatan yang benar-benar langka untuk bisa beli rumah dengan cicilan sekecil ini."},
+  {no:6,nama:"Teknik Now or Never",kapan:"Saat buyer sudah berkali-kali menunda tanpa alasan jelas",cara:"Sampaikan dengan tegas tapi tetap sopan bahwa kesempatan ini mungkin tidak datang lagi. Gunakan nada yang genuinely peduli, bukan mengancam.",contoh:"Bu, saya sudah tiga kali presentasi dan Ibu selalu bilang nanti. Saya khawatir kalau Ibu menunggu lagi, unit ini tidak ada lagi. Bukan saya yang rugi, tapi Ibu yang kehilangan rumah yang sudah Ibu sukai ini."},
+  {no:7,nama:"Teknik Countdown Timer",kapan:"Saat buyer perlu dijaga momentumnya setelah presentasi atau site visit",cara:"Beri tenggat waktu spesifik untuk keputusan, misalnya 48 jam atau sampai hari Jumat. Beri alasan logis kenapa tenggat itu ada.",contoh:"Pak, saya bisa hold unit ini untuk Bapak maksimal sampai Jumat sore jam 17.00. Setelah itu saya harus lepas ke antrian berikutnya. Gimana kalau kita putuskan sebelum Jumat?"},
+  {no:8,nama:"Teknik Kenaikan Cicilan",kapan:"Saat buyer ragu karena menunggu kondisi keuangan lebih baik",cara:"Ilustrasikan bahwa semakin lama menunda, cicilan KPR justru bisa lebih besar karena harga naik. Gunakan perhitungan angka yang konkret.",contoh:"Bu, kalau beli sekarang cicilan Rp4,6 juta per bulan. Kalau Ibu tunggu 6 bulan lagi, harga naik dan cicilannya bisa jadi Rp5,1 juta. Ibu bayar Rp500 ribu lebih mahal tiap bulan seumur kredit."},
+  {no:9,nama:"Teknik Event Closing",kapan:"Saat ada event pameran properti, launching, atau open house",cara:"Manfaatkan momen event untuk closing. Jelaskan bahwa harga dan promo spesial hanya berlaku selama event.",contoh:"Pak, harga spesial ini hanya berlaku selama pameran sampai Minggu malam. Senin harga sudah kembali normal. Bapak bisa langsung putuskan sekarang dan hemat Rp30 juta."},
+  {no:10,nama:"Teknik Kenaikan Cicilan Bank",kapan:"Saat suku bunga KPR sedang naik atau diperkirakan naik",cara:"Jelaskan risiko suku bunga naik yang membuat cicilan lebih berat. Bandingkan cicilan dengan suku bunga sekarang versus proyeksi ke depan.",contoh:"Bu, suku bunga sekarang masih 7,5%. Kalau naik jadi 8,5%, cicilan Ibu bisa naik hampir Rp400 ribu per bulan. Lebih baik lock harga dan KPR sekarang sebelum bank naikkan bunga lagi."},
+  {no:11,nama:"Teknik Mimpi Keluarga",kapan:"Saat buyer membawa keluarga atau sering menyebut istri, anak, atau orang tua",cara:"Arahkan pembicaraan ke impian keluarga mereka. Bantu buyer membayangkan kehidupan nyata di rumah tersebut bersama orang-orang yang mereka cintai.",contoh:"Pak, bayangkan anak-anak Bapak main di halaman ini setiap sore. Ibu masak di dapur yang lapang ini. Bapak pulang kerja dan keluarga sudah menunggu di rumah sendiri. Ini yang Bapak impikan kan?"},
+  {no:12,nama:"Teknik Identitas Sosial",kapan:"Saat buyer sensitif terhadap status sosial atau gaya hidup",cara:"Kaitkan pembelian properti dengan identitas dan gaya hidup yang buyer inginkan. Buat mereka merasa bahwa membeli ini adalah keputusan cerdas yang mencerminkan siapa mereka.",contoh:"Bu, di klaster ini tetangga Ibu rata-rata profesional dan pengusaha. Lingkungannya mendukung tumbuh kembang anak dan koneksi yang baik. Ini bukan sekadar beli rumah, ini investasi pada kualitas hidup."},
+  {no:13,nama:"Teknik Rasa Aman",kapan:"Saat buyer memiliki kekhawatiran tentang keamanan keluarga atau tempat tinggal saat ini",cara:"Fokus pada fitur keamanan dan ketenangan pikiran yang ditawarkan properti. Bandingkan dengan situasi tempat tinggal mereka sekarang.",contoh:"Pak, perumahan ini ada CCTV 24 jam, satpam, dan one gate system. Bapak bisa kerja tenang karena tahu keluarga di rumah dalam kondisi aman. Berbeda sekali dengan tinggal di kontrakan atau tempat yang kurang terjaga."},
+  {no:14,nama:"Teknik Warisan untuk Anak",kapan:"Saat buyer adalah orang tua yang memikirkan masa depan anak",cara:"Framing properti sebagai warisan atau aset yang bisa diturunkan ke generasi berikutnya. Buat buyer berpikir jangka panjang.",contoh:"Bu, properti ini bisa jadi warisan untuk anak Ibu kelak. Sementara harga barang lain naik, properti selalu punya nilai. Ibu tidak hanya beli tempat tinggal, tapi mewariskan aset untuk generasi berikutnya."},
+  {no:15,nama:"Teknik Bebas dari Kontrakan",kapan:"Saat buyer masih menyewa dan sudah jenuh dengan kondisi tersebut",cara:"Gali rasa frustrasi buyer terhadap kontrakan. Bantu mereka visualisasikan kebebasan yang didapat dari punya rumah sendiri.",contoh:"Pak, berapa tahun sudah bayar kontrakan? Uang yang Bapak keluarkan itu tidak balik lagi. Dengan KPR, tiap cicilan yang Bapak bayar itu menambah kepemilikan Bapak. Setelah 20 tahun, rumah ini milik Bapak sepenuhnya."},
+  {no:16,nama:"Teknik Visualisasi Kehidupan",kapan:"Saat site visit atau saat buyer sudah masuk ke dalam unit",cara:"Ajak buyer membayangkan secara detail kehidupan sehari-hari mereka di rumah tersebut. Gunakan detail spesifik yang relevan dengan kebutuhan mereka.",contoh:"Bu, ini kamar utama. Tempat tidur Ibu dan suami bisa di sini menghadap taman. Kamar anak pertama di sebelah, anak kedua di ujung. Setiap pagi Ibu bisa ngopi sambil lihat taman dari jendela ini."},
+  {no:17,nama:"Teknik Kebanggaan Kepemilikan",kapan:"Saat buyer adalah first-time buyer yang belum pernah punya rumah",cara:"Sentuh kebanggaan menjadi pemilik properti pertama. Ini adalah milestone penting dalam hidup dan layak dirayakan.",contoh:"Pak, rumah pertama itu selalu spesial. Ini pencapaian yang tidak semua orang bisa raih. Bapak sudah berjuang keras dan sekarang saatnya menikmati hasil kerja keras itu. Ini bukan pengeluaran, ini hadiah untuk diri sendiri."},
+  {no:18,nama:"Teknik Cerita Sukses Pembeli Lain",kapan:"Saat buyer butuh validasi sosial sebelum memutuskan",cara:"Bagikan kisah nyata pembeli lain yang sudah happy dengan keputusan mereka. Gunakan detail yang relevan dengan situasi buyer saat ini.",contoh:"Bu, ada customer kami bulan lalu profesinya sama seperti Ibu, guru. Awalnya juga ragu soal cicilan. Sekarang sudah pindah dan katanya cicilan ternyata lebih ringan dari yang dia takutkan. Dia sangat bersyukur sudah ambil keputusan itu."},
+  {no:19,nama:"Teknik Penghargaan Diri",kapan:"Saat buyer tampak lelah dan merasa tidak layak atau tidak mampu",cara:"Bangkitkan rasa percaya diri buyer. Tunjukkan bahwa mereka sudah layak dan mampu untuk memiliki properti ini.",contoh:"Pak, Bapak sudah kerja keras bertahun-tahun. Bapak sudah layak punya rumah yang nyaman. Jangan terlalu keras pada diri sendiri. Ini saatnya Bapak berinvestasi untuk ketenangan dan kebahagiaan keluarga."},
+  {no:20,nama:"Teknik Fear of Missing Out (FOMO)",kapan:"Saat buyer tahu teman atau kolega mereka sudah membeli properti",cara:"Gunakan referensi sosial untuk membangkitkan rasa FOMO. Jangan membandingkan secara langsung tapi buat buyer berpikir sendiri.",contoh:"Bu, banyak teman-teman profesional di kota ini sudah mulai investasi properti sejak 3-5 tahun lalu dan sekarang aset mereka sudah naik signifikan. Ibu sebenarnya tidak mau ketinggalan momen yang sama kan?"},
+  {no:21,nama:"Teknik Acknowledge and Redirect",kapan:"Saat buyer menyampaikan keberatan apapun",cara:"Jangan langsung membantah. Akui dulu keberatan buyer, lalu arahkan perspektif mereka ke sisi positif yang lebih relevan.",contoh:"Saya mengerti kenapa Bapak merasa harganya tinggi. Itu wajar. Tapi kalau kita lihat dari sisi lain, harga per meter di sini masih paling kompetitif di area ini dengan fasilitas yang sudah ada. Boleh kita bandingkan sebentar?"},
+  {no:22,nama:"Teknik Isolasi Keberatan",kapan:"Saat buyer punya banyak alasan untuk tidak beli",cara:"Cari tahu satu keberatan utama yang jika diselesaikan, buyer siap membeli. Fokus pada keberatan itu saja.",contoh:"Bu, dari semua yang Ibu sampaikan tadi, sebetulnya kalau masalah cicilan ini bisa kita selesaikan, Ibu sudah oke dengan yang lainnya? Kalau iya, mari kita fokus cari solusi untuk bagian itu dulu."},
+  {no:23,nama:"Teknik Feel Felt Found",kapan:"Saat buyer merasa ragu atau tidak yakin dengan keputusan besar ini",cara:"Gunakan formula empati klasik: saya mengerti perasaan Anda, orang lain juga merasakannya, tapi mereka menemukan bahwa...",contoh:"Saya mengerti Bapak merasa ini keputusan yang besar dan berisiko. Banyak pembeli kami juga awalnya merasakan hal yang sama. Tapi setelah mereka masuk dan lihat sendiri kondisi kawasannya, mereka justru menyesal kenapa tidak beli lebih cepat."},
+  {no:24,nama:"Teknik Ubah Harga Jadi Per Hari",kapan:"Saat buyer kaget dengan harga total properti",cara:"Bagi harga menjadi unit waktu terkecil yang terasa ringan, yaitu per hari. Bandingkan dengan pengeluaran sehari-hari yang tidak disadari buyer.",contoh:"Pak, cicilan Rp4,6 juta per bulan itu kalau dibagi 30 hari hanya Rp153 ribu per hari. Itu setara satu porsi makan siang dan segelas kopi. Tapi yang Bapak dapatkan adalah rumah dan aset seumur hidup."},
+  {no:25,nama:"Teknik Solusi Masalah DP",kapan:"Saat buyer tidak punya uang DP atau DP terasa berat",cara:"Tawarkan opsi cicilan DP, skema DP ringan, atau bantu buyer hitung dari mana sumber DP yang mungkin mereka punya.",contoh:"Bu, DP-nya bisa kita cicil selama 12 bulan. Berarti per bulan hanya Rp2,5 juta saja. Sambil cicil DP, Ibu sudah punya kepastian unit dan harga. Tidak perlu langsung lunas DP sekarang."},
+  {no:26,nama:"Teknik Bandingkan dengan Kontrakan",kapan:"Saat buyer merasa cicilan KPR terlalu berat",cara:"Bandingkan cicilan KPR dengan biaya kontrakan yang mereka bayar sekarang. Tunjukkan bahwa selisihnya tidak sebesar yang mereka kira.",contoh:"Pak, sekarang bayar kontrakan berapa per bulan? Rp3 juta? Cicilan KPR ini hanya Rp4,6 juta. Selisihnya cuma Rp1,6 juta. Tapi bedanya, yang Rp4,6 juta itu membangun aset Bapak. Rp3 juta kontrakan itu uang hilang."},
+  {no:27,nama:"Teknik Mengatasi Objeksi Lokasi",kapan:"Saat buyer merasa lokasi terlalu jauh atau kurang strategis",cara:"Ubah perspektif lokasi. Jauh bisa berarti lebih tenang, udara lebih bersih, harga lebih terjangkau, dan potensi kenaikan nilai lebih tinggi.",contoh:"Bu, memang agak ke pinggir. Tapi justru ini yang buat harganya masih terjangkau dan investasinya menarik. Lima tahun lagi ketika kawasan ini berkembang, Ibu yang beli sekarang akan dapat capital gain terbesar."},
+  {no:28,nama:"Teknik Mengatasi Objeksi Developer Baru",kapan:"Saat buyer ragu karena developer kurang dikenal atau proyek baru",cara:"Tunjukkan track record, legalitas, dan bukti konkret. Ajak buyer melihat unit sample atau proyek sebelumnya.",contoh:"Pak, wajar Bapak minta kepastian. Mari saya tunjukkan sertifikat tanah induk, IMB, dan foto progres bangunan yang update setiap minggu. Kami juga punya notaris rekanan yang bisa Bapak hubungi langsung untuk verifikasi."},
+  {no:29,nama:"Teknik Mengatasi Objeksi Inden",kapan:"Saat buyer tidak mau beli inden dan hanya mau ready stock",cara:"Tunjukkan keuntungan beli inden yaitu harga lebih murah, unit bisa dipilih, dan ada waktu mempersiapkan diri. Kuatkan dengan garansi dan perjanjian yang jelas.",contoh:"Bu, justru karena inden ini harganya 10% lebih murah dari nanti saat selesai dibangun. Dan selama pembangunan Ibu bisa siapkan furnitur atau dana renovasi. Semua progres kami laporkan setiap bulan dengan foto dan update real."},
+  {no:30,nama:"Teknik Mengatasi Objeksi Pasangan",kapan:"Saat buyer bilang harus tanya suami atau istri dulu",cara:"Ajak pasangan hadir atau fasilitasi pertemuan bersama. Jika tidak bisa, bantu buyer menyiapkan argumen yang bisa meyakinkan pasangannya.",contoh:"Pak, tentu keputusan besar seperti ini harus bareng Bu. Gimana kalau Sabtu kita site visit bareng? Saya mau ketemu langsung dengan Ibu juga. Atau kalau Bapak mau, saya bisa bantu siapkan poin-poin yang bisa Bapak presentasikan ke Ibu malam ini."},
+  {no:31,nama:"Teknik Mengatasi Objeksi Menunggu Bonus",kapan:"Saat buyer berencana beli tapi menunggu bonus atau THR",cara:"Pisahkan booking fee dengan proses KPR. Booking fee kecil cukup untuk amankan unit, sementara proses bisa disesuaikan dengan jadwal bonus.",contoh:"Bu, booking fee untuk amankan unit hanya Rp5 juta. DP dan KPR prosesnya bisa kita atur setelah THR Ibu cair. Yang penting unit sudah aman dulu. Daripada pas bonus cair, unitnya sudah diambil orang lain."},
+  {no:32,nama:"Teknik Reframe Mahal",kapan:"Saat buyer bilang harga terlalu mahal",cara:"Ganti pertanyaan dari harga ke nilai yang didapat. Tunjukkan bahwa mahal itu relatif tergantung apa yang diterima.",contoh:"Pak, boleh saya tanya? Mahalnya dibanding apa? Kalau dibanding kompetitor di area yang sama, kita masih lebih murah dengan fasilitas lebih lengkap. Kalau dibanding ekspektasi, boleh kita bahas lebih dalam apa yang Bapak cari?"},
+  {no:33,nama:"Teknik Mengatasi Objeksi KPR Takut Ditolak",kapan:"Saat buyer takut pengajuan KPR-nya tidak disetujui bank",cara:"Bantu buyer dengan informasi dan simulasi terlebih dahulu. Arahkan ke bank partner dan tawarkan pendampingan proses KPR.",contoh:"Bu, daripada takut ditolak tanpa mencoba, gimana kalau kita simulasikan dulu? Saya punya relasi di beberapa bank dan bisa bantu cek peluang approval Ibu sebelum apply formal. Gratis dan tidak mengikat."},
+  {no:34,nama:"Teknik Mengatasi Objeksi Menunggu Harga Turun",kapan:"Saat buyer yakin harga properti akan turun dan memilih menunggu",cara:"Jelaskan dengan data bahwa harga properti secara historis tidak pernah turun signifikan di jangka panjang. Tunjukkan risiko menunggu vs manfaat beli sekarang.",contoh:"Pak, di Indonesia harga properti selama 20 tahun terakhir selalu naik rata-rata 8-12% per tahun. Saya belum pernah lihat harga properti turun drastis. Yang turun itu harga barang konsumtif. Properti justru sebaliknya."},
+  {no:35,nama:"Teknik Mengatasi Objeksi Tidak Butuh Sekarang",kapan:"Saat buyer merasa kebutuhannya belum mendesak",cara:"Ubah perspektif dari kebutuhan tempat tinggal menjadi investasi. Tunjukkan bahwa 'tidak butuh sekarang' bukan alasan untuk tidak beli sekarang.",contoh:"Bu, meskipun sekarang belum perlu ditempati, properti ini bisa Ibu sewakan dan dapat passive income. Cicilan KPR dibayar dari uang sewa, aset Ibu tetap bertambah. Ini bukan soal kebutuhan tinggal, ini soal cerdas berinvestasi."},
+  {no:36,nama:"Teknik Simulasi Cicilan Live",kapan:"Saat buyer butuh angka konkret sebelum memutuskan",cara:"Hitung simulasi cicilan langsung di depan buyer dengan berbagai skenario uang muka dan tenor. Buat mereka memilih skema yang paling nyaman.",contoh:"Pak, kita hitung sekarang. Kalau DP 10% tenor 20 tahun, cicilan Rp4,6 juta. Kalau DP 20% tenor 15 tahun, cicilan Rp5,2 juta tapi bunganya lebih hemat. Bapak lebih nyaman yang mana?"},
+  {no:37,nama:"Teknik Investasi vs Konsumsi",kapan:"Saat buyer merasa membeli properti adalah pengeluaran besar",cara:"Ubah framing dari pengeluaran menjadi investasi. Tunjukkan bahwa properti adalah aset yang nilainya bertumbuh, bukan barang yang habis dipakai.",contoh:"Bu, ini bukan pengeluaran. Ini investasi. Uang yang Ibu cicil setiap bulan itu membangun ekuitas. Dalam 5 tahun, nilai properti ini bisa naik 40-50%. Itu return yang jauh lebih baik dari deposito."},
+  {no:38,nama:"Teknik Kalkulasi ROI",kapan:"Saat buyer adalah investor atau berpikiran bisnis",cara:"Hitung potensi Return on Investment dari properti tersebut, termasuk potensi sewa, capital gain, dan nilai jual kembali.",contoh:"Pak, kalau unit ini disewakan, yield sewa di area ini sekitar 5-6% per tahun. Ditambah capital gain 10% per tahun, total return bisa di atas 15%. Itu jauh lebih tinggi dari deposito atau reksa dana kebanyakan."},
+  {no:39,nama:"Teknik Inflasi vs Properti",kapan:"Saat buyer mau simpan uang dulu dan beli nanti",cara:"Jelaskan efek inflasi yang menggerus daya beli uang tunai, sementara properti adalah hedge terhadap inflasi.",contoh:"Bu, uang Rp500 juta yang Ibu simpan di tabungan nilainya akan turun karena inflasi 5% per tahun. Tapi kalau dikonversi ke properti, nilainya justru ikut naik mengikuti atau bahkan melampaui inflasi. Uang Ibu lebih aman dalam bentuk aset."},
+  {no:40,nama:"Teknik Passive Income dari Sewa",kapan:"Saat buyer belum butuh hunian tapi punya dana investasi",cara:"Presentasikan properti sebagai mesin passive income. Hitung perkiraan penghasilan sewa per bulan dan bandingkan dengan cicilan KPR.",contoh:"Pak, properti ini bisa disewakan Rp4 juta per bulan. Cicilan KPR-nya Rp4,6 juta. Artinya Bapak hanya keluar selisih Rp600 ribu per bulan, tapi 20 tahun kemudian Bapak punya aset yang nilainya mungkin 3 kali lipat harga sekarang."},
+  {no:41,nama:"Teknik Biaya Sewa vs Bangun Aset",kapan:"Saat buyer masih sewa rumah dan belum terpikirkan untuk beli",cara:"Hitung total uang sewa yang sudah dikeluarkan buyer selama ini dan proyeksikan ke depan. Bandingkan dengan aset yang bisa dibangun jika uang itu untuk KPR.",contoh:"Bu, kalau Ibu sewa 5 tahun lagi di Rp3 juta per bulan, itu Rp180 juta yang hilang. Kalau uang itu untuk cicil KPR, Ibu sudah punya aset yang nilainya naik. Pilihan mana yang lebih masuk akal secara finansial?"},
+  {no:42,nama:"Teknik Hitung Kemampuan Cicil",kapan:"Saat buyer belum tahu apakah penghasilannya cukup untuk KPR",cara:"Gunakan rumus standar bank yaitu cicilan maksimal 30% dari penghasilan. Bantu buyer menghitung sendiri kemampuan cicil mereka.",contoh:"Pak, gaji Bapak Rp15 juta. Standar bank, cicilan maksimal 30% yaitu Rp4,5 juta. Cicilan unit ini Rp4,6 juta, hanya selisih tipis. Dan kalau penghasilan Bapak ada tambahan, approval-nya bisa lebih mudah."},
+  {no:43,nama:"Teknik Bundle Value",kapan:"Saat buyer merasa harga kurang sepadan dengan yang ditawarkan",cara:"Rincikan semua nilai yang didapat buyer dalam pembelian ini termasuk fasilitas, lokasi, legalitas, dan bonus. Buat total value-nya terasa jauh lebih besar dari harga.",contoh:"Bu, dengan harga Rp820 juta ini Ibu dapat: tanah 74m², bangunan 55m², 2 kamar, 2 kamar mandi, cluster dengan one gate system, taman bermain, dan sertifikat SHM. Kalau Ibu beli tanah saja di sini sudah Rp500 juta. Bangunannya bonus."},
+  {no:44,nama:"Teknik Harga Naik Tiap Tahap",kapan:"Saat proyek inden dengan harga bertahap",cara:"Tunjukkan tabel harga per tahap. Ilustrasikan berapa yang sudah naik dan berapa yang akan naik lagi. Buat buyer merasa terlambat adalah kerugian nyata.",contoh:"Pak, tahap 1 dulu harga Rp720 juta. Sekarang tahap 2 Rp820 juta. Tahap 3 nanti direncanakan Rp920 juta. Bapak beli sekarang berarti sudah lebih murah Rp100 juta dari yang beli nanti. Dan Bapak masih untung Rp200 juta dari yang beli di tahap 1."},
+  {no:45,nama:"Teknik Tax dan Legal Advantage",kapan:"Saat buyer adalah investor yang sadar soal pajak dan aspek legal",cara:"Jelaskan keuntungan pajak dari kepemilikan properti seperti BPHTB, PPh, dan aspek legal lainnya yang menguntungkan.",contoh:"Pak, untuk properti di bawah Rp2 miliar, ada insentif pemerintah berupa keringanan PPn. Kalau Bapak beli sekarang saat program ini masih berlaku, Bapak hemat signifikan dari sisi pajak. Ini keuntungan yang jarang orang tahu."},
+  {no:46,nama:"Teknik Perbandingan Kompetitor",kapan:"Saat buyer sedang membandingkan dengan proyek atau developer lain",cara:"Buat perbandingan objektif yang menonjolkan keunggulan produk. Jangan menyerang kompetitor, tapi tunjukkan diferensiasi yang jelas.",contoh:"Bu, boleh kita bandingkan? Kompetitor A harganya Rp750 juta tapi tanahnya hanya 60m² dan belum ada sertifikat SHM. Kita Rp820 juta, tanah 74m², sudah SHM, dan cluster dengan keamanan 24 jam. Value per meter kita lebih unggul."},
+  {no:47,nama:"Teknik Harga per Meter",kapan:"Saat buyer membandingkan harga tanpa mempertimbangkan ukuran",cara:"Konversi harga ke harga per meter persegi agar perbandingan lebih apel ke apel dan lebih adil untuk produk kita.",contoh:"Pak, kalau kita hitung harga per meter tanah di sini Rp11 juta per m². Kompetitor tadi Rp13 juta per m² setelah diperhitungkan. Kita masih lebih murah dan lebih luas."},
+  {no:48,nama:"Teknik Unique Selling Point Tajam",kapan:"Saat buyer belum terkesan dan butuh differentiator yang kuat",cara:"Identifikasi 2-3 keunggulan unik yang benar-benar tidak dimiliki kompetitor dan sampaikan dengan yakin dan lugas.",contoh:"Bu, ini satu-satunya townhouse di Cimahi yang punya sistem one gate, CCTV di setiap titik, dan legalitas SHM sudah siap di semua unit. Tidak ada proyek lain di sini yang menawarkan paket lengkap seperti ini."},
+  {no:49,nama:"Teknik Lokasi Strategis",kapan:"Saat buyer belum menyadari nilai strategis lokasi properti",cara:"Jelaskan akses ke pusat bisnis, sekolah, fasilitas kesehatan, dan rencana pengembangan kawasan sekitar. Gunakan data dan peta jika perlu.",contoh:"Pak, dari sini ke pusat Cimahi hanya 10 menit. Sekolah internasional 5 menit. Rumah sakit besar 7 menit. Dan rencana pembangunan jalan tol baru hanya 2 km dari sini. Nilai lokasi ini akan terus naik."},
+  {no:50,nama:"Teknik Fasilitas Premium",kapan:"Saat buyer perlu diyakinkan bahwa harga setara dengan fasilitas yang didapat",cara:"Uraikan semua fasilitas dengan detail dan hargakan masing-masing dalam konteks yang familiar. Buat buyer merasa mendapat nilai lebih dari harga yang dibayar.",contoh:"Bu, fasilitas kolam renang, gym, taman, dan area bermain anak ini kalau di apartemen premium dikenakan biaya maintenance jutaan per bulan. Di sini sudah termasuk dalam harga unit dan Ibu tidak perlu bayar service charge bulanan."},
+  {no:51,nama:"Teknik Track Record Developer",kapan:"Saat buyer ragu dengan kredibilitas developer",cara:"Tunjukkan portofolio proyek sebelumnya, testimoni pembeli, dan penghargaan yang pernah diterima. Gunakan bukti konkret.",contoh:"Pak, developer kami sudah 15 tahun berpengalaman dan sudah membangun lebih dari 800 unit yang semua sudah diserahterimakan on-time. Ada 12 proyek sebelumnya yang bisa Bapak survey langsung. Rekam jejaknya jelas."},
+  {no:52,nama:"Teknik Legalitas Lengkap",kapan:"Saat buyer sangat memperhatikan aspek legal dan keamanan dokumen",cara:"Siapkan dan tunjukkan semua dokumen legal lengkap. Jelaskan dengan bahasa yang mudah dipahami arti dari setiap dokumen.",contoh:"Bu, ini saya tunjukkan: sertifikat tanah induk SHM sudah atas nama developer, IMB sudah keluar, PBG dalam proses. Semua AJB akan dilakukan melalui notaris rekanan yang Ibu bisa pilih sendiri. Transaksi ini 100% aman secara hukum."},
+  {no:53,nama:"Teknik Nilai Jual Kembali",kapan:"Saat buyer memikirkan exit strategy jika suatu saat mau jual",cara:"Tunjukkan data historis harga properti di area tersebut. Proyeksikan nilai properti dalam 5-10 tahun ke depan berdasarkan tren.",contoh:"Pak, 5 tahun lalu tanah di area ini Rp5 juta per meter. Sekarang sudah Rp11 juta. Kalau tren ini berlanjut, dalam 5 tahun lagi bisa di Rp18-20 juta per meter. Unit ini yang Bapak beli Rp820 juta bisa jual di Rp1,4 miliar atau lebih."},
+  {no:54,nama:"Teknik Testimony Langsung",kapan:"Saat buyer butuh keyakinan dari pihak ketiga yang netral",cara:"Fasilitasi pertemuan atau sambungkan buyer dengan pembeli existing yang bisa berbagi pengalaman nyata mereka.",contoh:"Bu, kalau Ibu mau, saya bisa sambungkan dengan Pak Andi yang sudah tinggal di klaster ini 8 bulan. Dia bisa cerita pengalaman nyatanya dari proses beli sampai tinggal. Saya tidak perlu katakan apa-apa lagi setelah Ibu ngobrol dengan dia."},
+  {no:55,nama:"Teknik Tunjukkan Progres Nyata",kapan:"Saat buyer ragu dengan progres pembangunan proyek inden",cara:"Ajak buyer ke lokasi dan tunjukkan progres fisik. Sertakan foto dan video update berkala sebagai bukti keseriusan developer.",contoh:"Pak, daripada hanya percaya kata saya, mari kita ke lokasi sekarang. Bapak bisa lihat sendiri pondasinya sudah sampai mana, materialnya seperti apa. Saya juga bisa tunjukkan laporan progres mingguan kita."},
+  {no:56,nama:"Teknik Hitung Kerugian Menunda",kapan:"Saat buyer terus menunda tanpa alasan konkret",cara:"Hitung secara konkret berapa kerugian finansial yang dialami buyer setiap bulan karena menunda keputusan beli.",contoh:"Pak, setiap bulan Bapak menunda ada 3 kerugian: Rp3 juta sewa yang hilang, nilai properti naik sekitar Rp700 ribu, dan bunga tabungan tidak mengimbangi kenaikan harga. Total Bapak rugi lebih dari Rp4 juta tiap bulan karena menunda."},
+  {no:57,nama:"Teknik Skenario Terburuk",kapan:"Saat buyer terlalu fokus pada risiko membeli",cara:"Balik perspektif dengan menggambarkan skenario terburuk jika buyer tidak membeli. Buat mereka sadar bahwa tidak membeli juga ada risikonya.",contoh:"Bu, coba kita bayangkan skenario terburuk. Ibu tidak beli sekarang. Lima tahun lagi harga naik Rp300 juta. Kontrakan terus naik. Dan Ibu masih belum punya aset. Itu skenario yang lebih menyulitkan dari skenario beli sekarang."},
+  {no:58,nama:"Teknik Apa yang Hilang",kapan:"Saat buyer tidak tergerak oleh keuntungan yang ditawarkan",cara:"Fokus pada apa yang akan hilang atau dikorbankan jika buyer tidak bertindak. Manusia lebih termotivasi oleh ketakutan kehilangan daripada harapan mendapatkan.",contoh:"Pak, kalau unit ini diambil orang lain, Bapak kehilangan: harga terbaik di tahap ini, unit dengan view taman yang paling bagus, dan promo DP 0% yang tidak akan ada lagi. Bukan saya yang rugi, Bapak yang kehilangan semua ini."},
+  {no:59,nama:"Teknik Penyesalan di Masa Depan",kapan:"Saat buyer terlalu santai dan tidak merasakan urgensi",cara:"Bawa buyer ke bayangan masa depan di mana mereka menyesal tidak mengambil keputusan hari ini. Gunakan cerita yang relatable.",contoh:"Bu, banyak customer kami yang bilang penyesalan terbesar mereka adalah tidak beli lebih cepat. Mereka tunggu, harga naik, mereka tidak mampu lagi. Saya tidak mau Ibu ada di posisi itu."},
+  {no:60,nama:"Teknik Anchor Harga Tinggi",kapan:"Saat buyer belum punya referensi harga dan perlu dikalibrasi",cara:"Mulai presentasi dari angka yang lebih tinggi dulu sebelum menunjukkan harga sebenarnya. Ini membuat harga aktual terasa jauh lebih terjangkau.",contoh:"Pak, kalau Bapak beli properti baru dengan fasilitas seperti ini di Bandung Kota, harganya bisa Rp1,2-1,5 miliar. Di sini dengan fasilitas serupa, harganya masih Rp820 juta. Bapak hemat hampir Rp400-600 juta hanya karena memilih lokasi yang tepat."},
+  {no:61,nama:"Teknik Kehilangan Lokasi Favorit",kapan:"Saat buyer sangat menyukai unit atau lokasi tertentu tapi masih menunda",cara:"Tegaskan bahwa unit spesifik yang mereka sukai sudah sangat terbatas dan tidak ada unit serupa yang tersedia.",contoh:"Bu, unit yang Ibu suka tadi yang view-nya ke taman itu tinggal 1 unit. Satu lagi yang serupa sudah sold out bulan lalu. Kalau unit ini diambil orang lain, kita tidak punya lagi yang seperti itu. Ibu bisa kehilangan unit favorit Ibu."},
+  {no:62,nama:"Teknik Bandingkan Harga Masa Lalu",kapan:"Saat buyer merasa harga sekarang sudah mahal",cara:"Tunjukkan data harga properti di masa lalu dan bandingkan dengan sekarang. Buat buyer sadar bahwa hari ini justru adalah saat terbaik untuk membeli.",contoh:"Pak, 3 tahun lalu harga di sini Rp580 juta. Sekarang Rp820 juta. Orang yang beli 3 tahun lalu untung Rp240 juta. Tiga tahun lagi mungkin Rp1,1 miliar. Yang beli sekarang akan untung Rp280 juta."},
+  {no:63,nama:"Teknik Tidak Ada Pilihan Lebih Baik",kapan:"Saat buyer terus mencari produk lain dengan harapan ada yang lebih baik",cara:"Bantu buyer sadar bahwa mereka sudah membandingkan banyak produk dan yang ini adalah pilihan terbaik yang tersedia saat ini.",contoh:"Bu, Ibu sudah survey 7 proyek. Saya hargai itu. Tapi dari semua yang Ibu bandingkan, yang mana yang lebih baik dari ini dari sisi harga, lokasi, dan legalitas? Kalau memang ada yang lebih baik, silakan ambil yang itu. Tapi kalau tidak ada, keputusannya ada di sini."},
+  {no:64,nama:"Teknik Orang Lain Sudah Memilih",kapan:"Saat buyer butuh social proof dan validasi dari orang lain",cara:"Tunjukkan bahwa banyak orang dengan profil serupa sudah membuat keputusan yang sama dan mereka happy dengan keputusan itu.",contoh:"Pak, di klaster ini sudah 18 dari 24 unit terjual. Artinya 18 orang sudah melihat hal yang sama dengan yang Bapak lihat hari ini dan mereka sudah memutuskan. Bapak tidak sendirian membuat keputusan ini."},
+  {no:65,nama:"Teknik Opportunity Cost",kapan:"Saat buyer memikirkan penggunaan alternatif untuk dana mereka",cara:"Bandingkan return properti dengan investasi alternatif lain. Tunjukkan bahwa properti seringkali memberikan kombinasi keamanan dan return terbaik.",contoh:"Bu, kalau Ibu taruh Rp100 juta di deposito, dapat bunga 4-5% per tahun. Kalau di properti ini, potensi capital gain 10-12% plus bisa disewakan. Dan properti punya nilai psikologis yang deposito tidak punya: ketenangan punya aset nyata."},
+  {no:66,nama:"Teknik Tiga Pilihan",kapan:"Saat buyer sulit memilih atau tidak tahu harus mulai dari mana",cara:"Sederhanakan pilihan menjadi tiga opsi yang jelas dengan trade-off masing-masing. Buat buyer memilih yang terbaik dari tiga, bukan memilih antara beli atau tidak beli.",contoh:"Pak, ada tiga pilihan yang cocok untuk Bapak. Opsi A: unit kompak 2 kamar Rp820 juta. Opsi B: unit standar 3 kamar Rp886 juta. Opsi C: unit hook sudut Rp920 juta. Yang mana yang paling pas dengan kebutuhan dan budget Bapak?"},
+  {no:67,nama:"Teknik Eliminasi Kompetitor",kapan:"Saat buyer masih mempertimbangkan proyek kompetitor",cara:"Bantu buyer membuat matriks perbandingan yang objektif. Arahkan perbandingan ke aspek-aspek di mana produk kita unggul.",contoh:"Bu, kita buat perbandingan sederhana. Kompetitor A: harga lebih murah Rp50 juta, tapi tanah lebih sempit 15m² dan belum SHM. Kita: Rp50 juta lebih mahal tapi tanah 15m² lebih luas dan sudah SHM. Selisih harga tanah saja sudah Rp165 juta. Mana yang lebih untung?"},
+  {no:68,nama:"Teknik Apple to Apple",kapan:"Saat buyer membandingkan harga tanpa mempertimbangkan semua faktor",cara:"Pastikan perbandingan dilakukan secara adil dengan faktor yang sama. Tunjukkan kalau dibandingkan secara apple to apple, produk kita lebih kompetitif.",contoh:"Pak, kita bandingkan apple to apple ya. Mereka Rp750 juta untuk 2 kamar di area yang banjir setiap musim hujan tanpa cluster. Kita Rp820 juta untuk 2 kamar di area bebas banjir dengan sistem keamanan cluster."},
+  {no:69,nama:"Teknik Total Cost of Ownership",kapan:"Saat buyer hanya fokus pada harga beli awal",cara:"Hitung total biaya kepemilikan jangka panjang termasuk maintenance, fasilitas, dan kenyamanan. Tunjukkan bahwa produk dengan harga lebih tinggi bisa lebih hemat dalam jangka panjang.",contoh:"Bu, harga unit A memang Rp50 juta lebih murah. Tapi biaya maintenance per tahun Rp12 juta karena fasilitas terpisah. Kita tidak ada biaya maintenance tambahan. Dalam 5 tahun, mereka keluar Rp60 juta lebih untuk maintenance."},
+  {no:70,nama:"Teknik Benchmark Harga Pasar",kapan:"Saat buyer merasa harga kita terlalu tinggi tanpa referensi yang jelas",cara:"Bandingkan harga dengan standar pasar di area yang sama. Tunjukkan bahwa harga kita masih dalam range yang wajar atau bahkan di bawah pasar.",contoh:"Pak, rata-rata harga properti ready stock dengan SHM di area Cimahi sekarang Rp11-13 juta per meter. Kita Rp11,1 juta per meter. Kita masih di bawah rata-rata pasar. Ini bukan mahal, ini sesuai nilai pasar."},
+  {no:71,nama:"Teknik Benchmark Kota Lain",kapan:"Saat buyer membandingkan dengan harga di kota lain",cara:"Akui perbedaan harga antar kota tapi jelaskan faktor-faktor yang membuatnya berbeda dan relevan.",contoh:"Bu, memang di Surabaya harganya bisa berbeda. Tapi potensi pertumbuhan Cimahi dan Bandung Raya sedang sangat tinggi saat ini. Infrastruktur Kereta Cepat dan pengembangan kawasan membuat harga di sini akan menyusul atau bahkan melampaui kota lain."},
+  {no:72,nama:"Teknik Harga Wajar dengan Data",kapan:"Saat buyer menawar harga dengan agresif",cara:"Tunjukkan data pendukung harga yang kita tetapkan. Buat buyer paham bahwa harga ini bukan angka asal-asalan.",contoh:"Pak, harga ini kami tetapkan berdasarkan NJOP, survei pasar, dan biaya pembangunan. Kalau Bapak mau, saya bisa tunjukkan laporan NJOP dan perbandingan harga jual di sekitar sini. Kita tidak punya ruang untuk turunkan harga signifikan karena marginnya memang sudah tipis."},
+  {no:73,nama:"Teknik Win-Win Negosiasi",kapan:"Saat buyer menekan harga dan ada ruang untuk kompromi yang saling menguntungkan",cara:"Alihkan dari negosiasi harga ke negosiasi nilai tambah. Tawarkan bonus, keringanan, atau kemudahan yang tidak mengurangi harga pokok.",contoh:"Bu, harganya kita tidak bisa turunkan karena sudah harga terbaik. Tapi kalau Ibu ready booking hari ini, saya bisa urus agar biaya BPHTB ditanggung developer dan dapat voucher furnitur senilai Rp10 juta. Total benefitnya hampir Rp25 juta."},
+  {no:74,nama:"Teknik Show Don't Tell",kapan:"Saat buyer belum yakin dengan kualitas produk yang dijanjikan",cara:"Ajak buyer melihat langsung unit sample, showroom, atau proyek sebelumnya yang sudah jadi. Bukti nyata jauh lebih meyakinkan dari kata-kata.",contoh:"Pak, daripada saya jelaskan terus, lebih baik kita ke lokasi sekarang. Bapak lihat sendiri unit sample-nya, rasakan materialnya, lihat cluster-nya. Setelah itu baru kita diskusi lebih lanjut. Setuju?"},
+  {no:75,nama:"Teknik Garansi dan After Sales",kapan:"Saat buyer khawatir tentang kondisi setelah beli",cara:"Jelaskan program garansi, after sales service, dan dukungan yang tersedia setelah buyer pindah. Hilangkan kekhawatiran pasca-beli.",contoh:"Bu, kami punya garansi struktural 5 tahun dan 1 tahun untuk finishing. Setelah Ibu pindah, ada tim maintenance yang bisa Ibu hubungi. Kami tidak hilang setelah transaksi selesai. Hubungan kita justru baru mulai setelah Ibu pindah."},
+  {no:76,nama:"Teknik Follow Up dengan Trigger",kapan:"Saat melakukan follow up ke lead yang sudah lama tidak respon",cara:"Gunakan trigger relevan untuk membuka percakapan ulang, misalnya ada update proyek, harga naik, atau unit hampir habis. Jangan follow up tanpa alasan.",contoh:"Pak Budi, saya mau info bahwa unit yang minggu lalu Bapak lihat sudah tinggal 2. Ada buyer lain yang tanya tadi pagi. Saya prioritaskan info ke Bapak dulu sebelum saya respon yang lain. Apakah Bapak masih tertarik?"},
+  {no:77,nama:"Teknik Re-engagement dengan Value",kapan:"Saat lead sudah lama tidak aktif dan perlu dipanaskan kembali",cara:"Kirim konten atau informasi yang bernilai bagi mereka tanpa langsung jualan. Bangun kembali engagement sebelum offering produk.",contoh:"Bu Sari, saya kirimkan simulasi KPR terbaru untuk profil penghasilan seperti Ibu. Ada perubahan kebijakan bank yang menguntungkan. Tidak ada kewajiban apapun, ini murni informasi yang mungkin berguna untuk rencana Ibu."},
+  {no:78,nama:"Teknik Breakup Message",kapan:"Saat lead sudah sangat lama tidak respon setelah banyak follow up",cara:"Kirim pesan perpisahan yang membuka pintu untuk lead kembali. Paradoksnya, pesan seperti ini seringkali justru memancing respon.",contoh:"Pak Andi, saya tidak ingin ganggu Bapak lagi. Saya anggap Bapak sudah tidak tertarik dan saya akan hapus dari daftar follow up saya. Kalau suatu saat Bapak mau diskusi properti lagi, saya tetap siap membantu. Semoga semuanya lancar untuk Bapak."},
+  {no:79,nama:"Teknik Multi-channel Follow Up",kapan:"Saat lead tidak respon di satu channel komunikasi",cara:"Coba berbagai channel secara bergiliran: WhatsApp, telepon, SMS, email, atau bahkan kunjungan langsung jika relevan.",contoh:"Bu Lisa, saya coba hubungi via WA belum direspon. Mungkin pesan saya terlewat. Boleh saya telepon sebentar? Atau kalau Ibu lebih nyaman dihubungi via email, saya bisa kirim detail lengkap ke sana."},
+  {no:80,nama:"Teknik Jadwal Follow Up Terstruktur",kapan:"Untuk semua lead yang belum closing",cara:"Buat jadwal follow up yang sistematis: hari 1, 3, 7, 14, 30, dan bulanan. Setiap follow up harus ada alasan dan nilai yang diberikan.",contoh:"Bu, setelah kita diskusi tadi saya akan kabari lagi 3 hari ke depan dengan simulasi cicilan yang lebih detail. Seminggu kemudian saya info update progres bangunan. Ibu tidak perlu khawatir akan saya tinggal begitu saja."},
+  {no:81,nama:"Teknik Re-visit Invitation",kapan:"Saat buyer sudah pernah datang tapi belum closing dan sudah lama tidak kontak",cara:"Undang buyer untuk datang kembali dengan alasan baru seperti ada unit baru, ada promo, atau ada perubahan yang perlu dilihat langsung.",contoh:"Pak Johan, sudah 3 minggu sejak Bapak terakhir ke sini. Banyak yang berubah. Unit sampel sudah selesai finishing dan tampilannya jauh lebih bagus dari yang Bapak lihat dulu. Kalau sempat, mau saya ajak lihat sebentar?"},
+  {no:82,nama:"Teknik Pendekatan Personal",kapan:"Saat buyer adalah orang yang lebih respon ke pendekatan personal daripada hard selling",cara:"Bangun hubungan personal sebelum kembali ke penjualan. Tanyakan kabar, tanggapi situasi mereka, dan tunjukkan bahwa Anda genuinely peduli.",contoh:"Bu Rina, gimana kabarnya? Waktu kita terakhir ketemu Ibu lagi sibuk dengan pindahan kantor. Semoga sudah lancar ya. Ngomong-ngomong, ada info baru soal proyek yang mungkin Ibu tertarik untuk tahu..."},
+  {no:83,nama:"Teknik Solusi untuk Hambatan Lama",kapan:"Saat lead dulu tidak jadi karena hambatan tertentu yang mungkin sudah berubah",cara:"Kembali ke hambatan yang membuat mereka tidak jadi dan tunjukkan bahwa hambatan itu sekarang sudah ada solusinya.",contoh:"Pak Dodi, dulu Bapak tidak jadi karena DP-nya belum siap. Sekarang kami punya program cicil DP 0% selama 12 bulan. Hambatan yang dulu ada sekarang sudah bisa kita atasin. Mau kita diskusi ulang?"},
+  {no:84,nama:"Teknik Referral Program",kapan:"Saat buyer yang tidak jadi memiliki jaringan luas",cara:"Tawarkan program referral yang menguntungkan. Bahkan jika mereka sendiri tidak beli, mereka bisa dapatkan reward dengan merujuk orang lain.",contoh:"Bu, meskipun untuk Ibu sendiri mungkin belum saat yang tepat, kalau Ibu punya teman atau keluarga yang butuh properti dan mereka jadi beli, Ibu dapat referral fee Rp5 juta per unit. Lumayan kan sambil membantu orang terdekat?"},
+  {no:85,nama:"Teknik Update Berkala",kapan:"Saat lead masih dalam proses pertimbangan panjang",cara:"Kirimi update rutin tentang proyek, progress bangunan, dan kondisi pasar. Buat mereka tetap terinformasi dan terikat secara emosional.",contoh:"Pak, ini foto progress pembangunan minggu ini. Fondasi sudah selesai, sekarang masuk tahap struktur. Kita on-track sesuai jadwal. Saya update Bapak setiap 2 minggu ya supaya Bapak selalu tahu kondisi terkini."},
+  {no:86,nama:"Teknik Alternative Close",kapan:"Saat buyer sudah hampir yakin tapi butuh dorongan akhir untuk memutuskan",cara:"Ganti pertanyaan dari 'mau beli atau tidak' menjadi 'mau pilih yang mana'. Buat buyer memilih antara dua opsi positif, bukan antara beli dan tidak beli.",contoh:"Pak, dari dua unit tadi Bapak lebih suka yang tipe 55 atau yang tipe 65? Sama-sama bagus tapi karakternya berbeda. Yang mana lebih cocok untuk kebutuhan keluarga Bapak?"},
+  {no:87,nama:"Teknik Assumptive Close",kapan:"Saat sinyal beli dari buyer sudah sangat kuat",cara:"Mulai memproses transaksi seolah buyer sudah memutuskan untuk membeli. Tanyakan detail yang diperlukan untuk proses selanjutnya.",contoh:"Bu, untuk prosesnya, nama yang akan masuk di sertifikat atas nama Ibu sendiri atau berdua dengan suami? Dan rekening bank yang biasa Ibu pakai bank apa? Kita persiapkan dokumennya sekarang."},
+  {no:88,nama:"Teknik Summary Close",kapan:"Di akhir presentasi saat semua keberatan sudah dijawab",cara:"Rangkum semua manfaat dan jawaban atas keberatan yang sudah disampaikan. Akhiri dengan pertanyaan closing yang sederhana.",contoh:"Pak, jadi kita sudah diskusi panjang. Unit-nya cocok dengan kebutuhan Bapak, lokasi strategis, harga masih promo, KPR bisa diproses, dan unit ini tinggal satu. Dari semua yang kita bahas, apakah ada yang masih mengganjal?"},
+  {no:89,nama:"Teknik Trial Close",kapan:"Saat di tengah presentasi untuk mengukur seberapa dekat buyer dengan keputusan",cara:"Gunakan pertanyaan ringan untuk mengukur minat dan kesiapan buyer sebelum push closing yang sesungguhnya.",contoh:"Bu, dari apa yang sudah saya jelaskan tadi, secara keseluruhan Ibu tertarik tidak dengan unit ini? Kira-kira ada yang masih perlu saya jelaskan lebih lanjut?"},
+  {no:90,nama:"Teknik Direct Ask",kapan:"Saat buyer sudah sangat siap dan hanya butuh seseorang yang meminta keputusan",cara:"Tanyakan langsung apakah mereka siap untuk booking. Terkadang buyer hanya menunggu untuk ditanya secara langsung.",contoh:"Pak, saya mau tanya langsung: apakah Bapak sudah siap untuk kita lanjutkan proses booking hari ini? Kalau ya, saya siap dampingi seluruh prosesnya."},
+  {no:91,nama:"Teknik Puppy Dog Close",kapan:"Saat buyer masih ragu dengan lokasi atau tipe unit tertentu",cara:"Tawarkan untuk 'mencoba' tanpa risiko terlebih dahulu. Misalnya ajak survey lokasi atau tinggal sementara di area tersebut.",contoh:"Bu, sebelum putuskan, gimana kalau Sabtu pagi kita ke lokasi bareng keluarga? Bisa lihat suasana cluster-nya, ketemu tetangga, dan rasakan sendiri lingkungannya. Tidak ada kewajiban apapun. Kalau setelah itu Ibu belum yakin, kita tidak lanjut."},
+  {no:92,nama:"Teknik Ben Franklin Close",kapan:"Saat buyer adalah tipe yang analitis dan butuh memproses secara rasional",cara:"Ajak buyer membuat daftar pro dan kontra bersama-sama. Bantu mereka melihat bahwa sisi positifnya jauh lebih banyak.",contoh:"Pak, kita buat bersama. Di kiri kita tulis alasan untuk beli sekarang, di kanan alasan untuk tidak beli sekarang. Kita isi bersama dan lihat mana yang lebih berat. Bapak yang analitis pasti lebih nyaman dengan cara ini."},
+  {no:93,nama:"Teknik Secondary Question Close",kapan:"Saat buyer masih belum bisa putuskan hal utama",cara:"Alihkan perhatian ke pertanyaan sekunder yang lebih mudah dijawab. Ketika pertanyaan sekunder dijawab, secara tidak langsung keputusan utama sudah terjawab.",contoh:"Bu, kalau Ibu pilih unit ini, Ibu mau kamar utamanya kita desain interior dengan konsep minimalis atau industrial? Kalau Ibu sudah bisa bayangkan tampilannya, berarti kita sudah selangkah lebih dekat ke keputusan."},
+  {no:94,nama:"Teknik Conditional Close",kapan:"Saat buyer memberikan kondisi tertentu untuk bisa memutuskan",cara:"Terima kondisi buyer dan gunakan sebagai dasar untuk mendapatkan komitmen pembelian mereka.",contoh:"Pak, Bapak bilang mau beli kalau harga bisa turun Rp20 juta. Kalau saya bisa dapatkan approval dari manajemen untuk itu, apakah Bapak siap booking hari ini? Kalau Bapak komit, saya akan fight untuk Bapak."},
+  {no:95,nama:"Teknik Scale Close",kapan:"Saat buyer belum bisa mengidentifikasi sendiri seberapa jauh mereka dari keputusan",cara:"Tanya buyer di skala 1-10 seberapa yakin mereka akan membeli. Ini membuka dialog untuk mengetahui apa yang perlu diselesaikan.",contoh:"Bu, kalau skala 1-10 seberapa besar kemungkinan Ibu ambil unit ini, angka berapa? Kalau Ibu bilang 7, berarti ada 3 poin lagi yang perlu kita selesaikan. Apa yang membuat Ibu belum sampai 10?"},
+  {no:96,nama:"Teknik Closing di Pameran",kapan:"Saat melayani buyer di booth pameran properti",cara:"Manfaatkan atmosfer dan momentum event. Buat buyer merasa bahwa keputusan di pameran mendapat nilai ekstra. Proses cepat dan efisien.",contoh:"Pak, ini momen terbaik untuk putuskan. Harga pameran dan promo ini tidak ada di kantor kami. Proses booking hanya 15 menit dan Bapak sudah aman. Kita lanjut sekarang sebelum antrean semakin panjang?"},
+  {no:97,nama:"Teknik Closing via WhatsApp",kapan:"Saat proses penjualan berlangsung via chat dan buyer sudah hangat",cara:"Gunakan visual menarik, video, dan pesan terstruktur. Ciptakan urgency di chat tanpa terkesan memaksa. Akhiri dengan call to action yang jelas.",contoh:"Bu, ini foto unit yang kita diskusikan tadi. Promo ini masih berlaku sampai Jumat. Kalau Ibu mau lanjut, cukup reply BOOKING dan saya akan kirimkan formulir digitalnya."},
+  {no:98,nama:"Teknik Closing untuk Investor",kapan:"Saat buyer adalah murni investor yang mencari return terbaik",cara:"Fokus pada angka: yield sewa, capital gain historis, proyeksi ke depan, dan komparasi dengan instrumen investasi lain. Jangan banyak bicara soal emosi.",contoh:"Pak, ini spreadsheet yang saya buat untuk Bapak. Skenario konservatif: yield 5% plus capital gain 8%, total return 13% per tahun. Dibanding ORI yang sekarang 6,5%, ini jauh lebih menarik dengan tangibility yang investasi kertas tidak punya."},
+  {no:99,nama:"Teknik Closing untuk Pasangan Muda",kapan:"Saat buyer adalah pasangan muda yang baru menikah atau berencana menikah",cara:"Kaitkan dengan milestone kehidupan mereka. Buat mereka visualisasikan membangun kehidupan bersama di rumah ini. Tekankan bahwa ini adalah awal yang baik.",contoh:"Selamat ya sudah menikah. Rumah pertama itu special sekali. Ini rumah di mana kalian akan bangun kenangan pertama, di mana anak pertama kalian akan lahir, di mana keluarga kecil kalian akan tumbuh. Ini bukan sekadar transaksi properti, ini awal dari chapter baru kehidupan kalian."},
+  {no:100,nama:"Teknik Closing dengan Senioritas Buyer",kapan:"Saat buyer adalah orang yang lebih tua dan berpengalaman yang tidak mau dikhotbahi",cara:"Posisikan diri sebagai teman diskusi, bukan penjual. Hormati pengalaman mereka, ajak berdiskusi setara, dan minta pendapat mereka.",contoh:"Pak, Bapak pasti lebih berpengalaman dari saya di banyak hal. Yang bisa saya lakukan adalah sajikan data yang paling relevan dan biarkan Bapak yang nilai sendiri. Kira-kira dari data ini, Bapak lihat peluangnya seperti apa?"},
+];
+
+let activeFilter = 'all';
+let currentIdx = 0;
+let filteredList = [];
+
+function buildFilters() {
+  const wrap = document.getElementById('filterWrap');
+  CATS.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (c.id === 'all' ? '' : '');
+    const count = c.id === 'all' ? DATA.length : DATA.filter(d => d.no >= c.range[0] && d.no <= c.range[1]).length;
+    btn.textContent = c.id === 'all' ? `Semua (${count})` : `${c.label} (${count})`;
+    btn.dataset.id = c.id;
+    if (c.id === 'all') {
+      btn.style.cssText = `background:${c.bg};color:${c.text};border-color:${c.bg}`;
+      btn.classList.add('all-btn');
+    } else {
+      btn.style.cssText = `background:${c.bg}18;color:${c.color};border-color:${c.color}40`;
+    }
+    btn.addEventListener('click', () => {
+      activeFilter = c.id;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        const bid = b.dataset.id;
+        const bc = CATS.find(x => x.id === bid);
+        if (bid === 'all') {
+          b.style.cssText = bid === activeFilter
+            ? `background:${bc.bg};color:${bc.text};border-color:${bc.bg}`
+            : `background:#eee;color:#666;border-color:#ddd`;
+          b.classList.toggle('inactive', bid !== activeFilter);
+        } else {
+          b.style.cssText = bid === activeFilter
+            ? `background:${bc.color};color:#fff;border-color:${bc.color}`
+            : `background:${bc.bg}18;color:${bc.color};border-color:${bc.color}40`;
+        }
+      });
+      render();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function render() {
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  filteredList = DATA.filter(s => {
+    const catOk = activeFilter === 'all' || getCat(s.no).id === activeFilter;
+    if (!catOk) return false;
+    if (!q) return true;
+    return [s.nama, s.kapan, s.cara, s.contoh, String(s.no)].some(t => t.toLowerCase().includes(q));
+  });
+
+  document.getElementById('countInfo').innerHTML =
+    `Menampilkan <strong>${filteredList.length}</strong> dari 100 teknik`;
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+
+  if (filteredList.length === 0) {
+    grid.innerHTML = `<div class="empty-state">
+      <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <h3>Tidak ada teknik ditemukan</h3>
+      <p>Coba kata kunci lain atau ubah filter kategori</p>
+    </div>`;
+    return;
+  }
+
+  filteredList.forEach((s, i) => {
+    const cat = getCat(s.no);
+    const preview = s.contoh.length > 110 ? s.contoh.substring(0, 110) + '…' : s.contoh;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = (i % 20 * 0.03) + 's';
+    card.innerHTML = `
+      <div class="card-head" style="background:${cat.color}">
+        <span class="card-num">${String(s.no).padStart(2,'0')}</span>
+        <div class="card-info">
+          <div class="card-name">${s.nama}</div>
+          <div class="card-cat">${cat.label}</div>
+        </div>
+        <span class="card-arrow">&#8594;</span>
+      </div>
+      <div class="card-body">
+        <div class="field-row">
+          <span class="field-label" style="background:${cat.color}15;color:${cat.color}">KAPAN</span>
+          <span class="field-val">${s.kapan}</span>
+        </div>
+        <div class="card-quote" style="border-left-color:${cat.color}60">${preview}</div>
+      </div>`;
+    card.addEventListener('click', () => openModal(i));
+    grid.appendChild(card);
+  });
+}
+
+function openModal(idx) {
+  currentIdx = idx;
+  renderModal();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderModal() {
+  const s = filteredList[currentIdx];
+  const cat = getCat(s.no);
+
+  document.getElementById('modalHeader').innerHTML = `
+    <div class="modal-num-box" style="background:${cat.color}">
+      <span>${String(s.no).padStart(2,'0')}</span>
+    </div>
+    <div class="modal-title-area">
+      <h2>${s.nama}</h2>
+      <div class="modal-cat">${cat.label}</div>
+    </div>
+    <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&#10005;</button>`;
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="m-section">
+      <div class="m-label">Kapan digunakan</div>
+      <div class="m-val">${s.kapan}</div>
+    </div>
+    <div class="m-section">
+      <div class="m-label">Cara menggunakan</div>
+      <div class="m-val">${s.cara}</div>
+    </div>
+    <div class="m-section">
+      <div class="m-label">Contoh kalimat</div>
+      <div class="m-quote" style="border-left-color:${cat.color}">"${s.contoh}"</div>
+    </div>`;
+
+  document.getElementById('prevBtn').disabled = currentIdx === 0;
+  document.getElementById('nextBtn').disabled = currentIdx === filteredList.length - 1;
+  document.getElementById('modal').scrollTop = 0;
+}
+
+function navigateModal(dir) {
+  currentIdx = Math.max(0, Math.min(filteredList.length - 1, currentIdx + dir));
+  renderModal();
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('modalOverlay').classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigateModal(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigateModal(-1);
+});
+document.getElementById('searchInput').addEventListener('input', render);
+
+buildFilters();
+render();
+</script>
+</body>
+</html>
